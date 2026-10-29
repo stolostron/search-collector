@@ -5,7 +5,7 @@ package transforms
 import (
 	"testing"
 
-	gvrpolicy "github.com/stolostron/governance-policy-propagator/api/v1"
+	gvrpolicy "open-cluster-management.io/governance-policy-propagator/api/v1"
 	agentv1 "github.com/stolostron/klusterlet-addon-controller/pkg/apis/agent/v1"
 	appDeployable "github.com/stolostron/multicloud-operators-deployable/pkg/apis/apps/v1"
 	"github.com/stolostron/search-collector/pkg/config"

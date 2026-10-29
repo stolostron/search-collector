@@ -14,7 +14,7 @@ import (
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"testing"
 
-	policy "github.com/stolostron/governance-policy-propagator/api/v1"
+	policy "open-cluster-management.io/governance-policy-propagator/api/v1"
 )
 
 func TestTransformPlacementBinding(t *testing.T) {

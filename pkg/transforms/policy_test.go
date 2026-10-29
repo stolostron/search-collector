@@ -14,7 +14,7 @@ import (
 	"reflect"
 	"testing"
 
-	policy "github.com/stolostron/governance-policy-propagator/api/v1"
+	policy "open-cluster-management.io/governance-policy-propagator/api/v1"
 	"github.com/stretchr/testify/assert"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 )

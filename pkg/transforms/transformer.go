@@ -16,7 +16,7 @@ import (
 	"strings"
 	"sync"
 
-	policy "github.com/stolostron/governance-policy-propagator/api/v1"
+	policy "open-cluster-management.io/governance-policy-propagator/api/v1"
 	klusterletaddon "github.com/stolostron/klusterlet-addon-controller/pkg/apis/agent/v1"
 	appDeployable "github.com/stolostron/multicloud-operators-deployable/pkg/apis/apps/v1"
 	batchBeta "k8s.io/api/batch/v1beta1"
