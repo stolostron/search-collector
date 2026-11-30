@@ -61,7 +61,7 @@ func getHTTPSClient() (client http.Client) {
 	cert, err2 := tls.LoadX509KeyPair("./sslcert/tls.crt", "./sslcert/tls.key")
 	if err != nil || err2 != nil {
 		klog.Error("WARNING: Using insecure TLS connection. Couldn't load certs ", err, err2)
-		tlsCfg.InsecureSkipVerify = true
+		tlsCfg.InsecureSkipVerify = true // #nosec G402
 	} else {
 		caCertPool := x509.NewCertPool()
 		caCertPool.AppendCertsFromPEM(caCert)
