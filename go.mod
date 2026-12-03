@@ -12,7 +12,7 @@ require (
 	github.com/openshift/api v0.0.0-20261126211652-889c1f5c276a
 	github.com/openshift/controller-runtime-common v0.0.0-20261008111711-8ec0dc844066
 	github.com/prometheus/client_golang v1.25.0
-	github.com/stolostron/governance-policy-propagator v0.0.0-20220125192743-95d49290a318
+	github.com/stolostron/governance-policy-propagator v0.0.0-20261109153404-690df44d504a
 	github.com/stolostron/klusterlet-addon-controller v0.0.0-20261012192802-2d751c04050f
 	github.com/stolostron/multicloud-operators-deployable v1.2.4-1-20220201-2d1add0
 	github.com/stolostron/search-v2-operator v0.0.0-20261116221028-7a452fe551ea
