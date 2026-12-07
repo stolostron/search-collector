@@ -5,7 +5,7 @@ FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.27-rhel9 AS b
 WORKDIR /go/src/github.com/stolostron/search-collector
 COPY . .
 RUN go mod vendor
-RUN CGO_ENABLED=1 GOEXPERIMENT=strictfipsruntime GOGC=25 go build -trimpath -o main main.go
+RUN GOFIPS140=v1.26.0 CGO_ENABLED=1 GOEXPERIMENT=strictfipsruntime GOGC=25 go build -trimpath -o main main.go
 
 FROM registry.redhat.io/ubi9/ubi-minimal-pqc:latest
 
