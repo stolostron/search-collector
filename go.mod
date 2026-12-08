@@ -9,7 +9,7 @@ require (
 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
 	github.com/gorilla/mux v1.8.1
 	github.com/kennygrant/sanitize v1.2.4
-	github.com/openshift/api v0.0.0-20261126211652-889c1f5c276a
+	github.com/openshift/api v0.0.0-20261207105703-485a6b53d986
 	github.com/openshift/controller-runtime-common v0.0.0-20261008111711-8ec0dc844066
 	github.com/prometheus/client_golang v1.25.0
 	github.com/stolostron/governance-policy-propagator v0.0.0-20220125192743-95d49290a318
