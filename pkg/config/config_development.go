@@ -15,6 +15,6 @@ import (
 
 func init() {
 	klog.Warning("!!! Running in development mode. !!!")
+	os.Setenv("DEPLOYED_IN_HUB", "true")
 	os.Setenv("FEATURE_CONFIGURABLE_COLLECTION", "true")
-	Cfg = new()
 }

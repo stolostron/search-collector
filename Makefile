@@ -27,15 +27,15 @@ run:
 	GOGC=25 go run -tags development main.go --v=2
 
 run-race:
-	GOGC=25 go run -race main.go --v=2
+	GOGC=25 go run -tags development -race main.go --v=2
 
 .PHONY: test
 test:
-	DEPLOYED_IN_HUB=true go test ./... -failfast
+	go test -tags development ./... -failfast
 
 .PHONY: coverage
 coverage:
-	DEPLOYED_IN_HUB=true go test ./... -failfast -v -coverprofile cover.out
+	go test -tags development ./... -failfast -v -coverprofile cover.out
 	go tool cover -html=cover.out -o=cover.html
 	open cover.html
 
