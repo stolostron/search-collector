@@ -33,7 +33,11 @@ Search-collector provides a similar solution as Kubernetes controllers and consi
     > `git config --global --add url."git@github.com:".insteadOf "https://github.com/"`
 2. Log into your development cluster with `oc login ...`.
     > **Alternative:** set the `KUBECONFIG` environment variable to some other kubernetes config file.
-3. Run the program with `make run` or `go run main.go`
+3. Run the program with `make run`, which defaults to hub mode when `DEPLOYED_IN_HUB` is unset. For a klusterlet run, set `DEPLOYED_IN_HUB=false` and point `HUB_CONFIG` to the hub kubeconfig. To run in hub mode without the `development` build tag, leave `HUB_CONFIG` unset and set hub mode explicitly:
+
+   ```bash
+   DEPLOYED_IN_HUB=true go run main.go
+   ```
 
 ### Running on a cluster
 
@@ -42,7 +46,7 @@ Search-collector provides a similar solution as Kubernetes controllers and consi
 
 ### Environment Variables
 
-Control the behavior of this service with these environment variables. For development these could be set on ./config.json
+Set environment variables in your shell before starting the collector to override its built-in defaults.
 
 Name               | Required | Default Value            | Description
 ----               | -------- | -------------            | -----------
@@ -59,7 +63,6 @@ VALIDATION_RATE_MS | no       | 300000  // 5 min         | Interval(ms) to valid
 
 ### Other Configuration Options
 
-- Environment variables can also be set in the `./config.json` for development. If both provide a value for a specific property, the environment variable overrides the file. You can define your own `config.json` file and pass it to the application with the following command: `-c <config_file>`
 - `VALIDATION_MAX_PENDING_MS` is measured from the last decoded validation response, or the first attempt when no response has been received. Each forced full sync starts a new grace period; validation retries continue with backoff. For managed collectors, set the `addon.open-cluster-management.io/search_validation_max_pending` annotation on the `ManagedClusterAddOn` (milliseconds).
 
 

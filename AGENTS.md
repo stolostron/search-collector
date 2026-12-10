@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 make run        # GOGC=25 go run -tags development main.go --v=2
-make test       # go test ./... -failfast  (sets DEPLOYED_IN_HUB=true)
+make test       # go test -tags development ./... -failfast
 make coverage   # test + open HTML coverage report
 make lint       # golangci-lint + gosec
 make build      # CGO_ENABLED=1 go build -o output/search-collector
@@ -18,7 +18,7 @@ make build      # CGO_ENABLED=1 go build -o output/search-collector
 
 Run a single test package:
 ```bash
-go test ./pkg/transforms/... -failfast -run TestFoo
+go test -tags development ./pkg/transforms/... -failfast -run TestFoo
 ```
 
 ## Architecture
@@ -51,7 +51,7 @@ A `Node` is `map[string]interface{}` with a stable `UID`. Every resource gets th
 
 ### Dev config
 
-For local development, set values in `config.json` (committed with safe defaults); env vars override the file. `DEPLOYED_IN_HUB=true` skips the lease reconciler (required for `make test`). The `-tags development` build tag is not currently used but is kept for compatibility with other search repos.
+The collector reads configuration from environment variables and uses the defaults in `pkg/config/config.go` when no override is provided. `make run`, `make run-race`, `make test`, and `make coverage` use the `development` build tag. This tag sets `FEATURE_CONFIGURABLE_COLLECTION=true` and defaults `DEPLOYED_IN_HUB` to `true` only when unset. Hub mode skips the lease reconciler. To run in hub mode without the tag, leave `HUB_CONFIG` unset and use `DEPLOYED_IN_HUB=true go run main.go`.
 
 ## Fleet Engineering Skills
 

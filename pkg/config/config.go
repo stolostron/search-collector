@@ -11,14 +11,11 @@ Copyright (c) 2020, 2021 Red Hat, Inc.
 package config
 
 import (
-	"flag"
-	"fmt"
 	"net"
 	"os"
 	"path/filepath"
 	"strconv"
 
-	"github.com/tkanos/gonfig"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
 	"k8s.io/klog/v2"
@@ -26,7 +23,7 @@ import (
 
 // Out of box defaults
 const (
-	COLLECTOR_API_VERSION             = "2.15.0"
+	COLLECTOR_API_VERSION             = "5.1.0"
 	DEFAULT_AGGREGATOR_HOST           = "https://localhost"
 	DEFAULT_AGGREGATOR_PORT           = "3010"
 	DEFAULT_AGGREGATOR_URL            = "https://localhost:3010" // this will be deprecated in the future
@@ -70,26 +67,12 @@ type Config struct {
 }
 
 var (
-	Cfg      = Config{}
-	FilePath = flag.String("c", "./config.json", "Collector configuration file") // ./config.json is the default
+	Cfg = Config{}
 )
 
 func InitConfig() {
 	klog.Info("Loading config from environment.")
-	// Load default config from ./config.json.
-	// These can be overridden in the next step if environment variables are set.
-	if _, err := os.Stat(filepath.Join(".", "config.json")); !os.IsNotExist(err) {
-		err = gonfig.GetConf(*FilePath, &Cfg)
-		if err != nil {
-			fmt.Println("Error reading config file:", err) // Uses fmt.Println in case something is wrong with klog
-		}
-		klog.Info("Successfully read from config file: ", *FilePath)
-	} else {
-		klog.Warning("Missing config file: ./config.json.")
-	}
 
-	// If environment variables are set, use those values instead of ./config.json
-	// Simply put, the order of preference is env -> config.json -> default constants (from left to right)
 	setDefault(&Cfg.RuntimeMode, "RUNTIME_MODE", DEFAULT_RUNTIME_MODE)
 	setDefault(&Cfg.ClusterName, "CLUSTER_NAME", DEFAULT_CLUSTER_NAME)
 	setDefault(&Cfg.PodNamespace, "POD_NAMESPACE", DEFAULT_POD_NAMESPACE)
