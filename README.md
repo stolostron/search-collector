@@ -33,7 +33,7 @@ Search-collector provides a similar solution as Kubernetes controllers and consi
     > `git config --global --add url."git@github.com:".insteadOf "https://github.com/"`
 2. Log into your development cluster with `oc login ...`.
     > **Alternative:** set the `KUBECONFIG` environment variable to some other kubernetes config file.
-3. Run the program with `make run`, which enables hub mode through the `development` build tag. To run without the tag, leave `HUB_CONFIG` unset and set hub mode explicitly:
+3. Run the program with `make run`, which defaults to hub mode when `DEPLOYED_IN_HUB` is unset. For a klusterlet run, set `DEPLOYED_IN_HUB=false` and point `HUB_CONFIG` to the hub kubeconfig. To run in hub mode without the `development` build tag, leave `HUB_CONFIG` unset and set hub mode explicitly:
 
    ```bash
    DEPLOYED_IN_HUB=true go run main.go

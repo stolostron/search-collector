@@ -51,7 +51,7 @@ A `Node` is `map[string]interface{}` with a stable `UID`. Every resource gets th
 
 ### Dev config
 
-For local development, set configuration through environment variables before starting the collector. `make run` and `make test` use the `development` build tag, which sets `DEPLOYED_IN_HUB=true` and enables configurable collection. To run in hub mode without the tag, leave `HUB_CONFIG` unset and use `DEPLOYED_IN_HUB=true go run main.go`.
+The collector reads configuration from environment variables and uses the defaults in `pkg/config/config.go` when no override is provided. `make run`, `make run-race`, `make test`, and `make coverage` use the `development` build tag. This tag sets `FEATURE_CONFIGURABLE_COLLECTION=true` and defaults `DEPLOYED_IN_HUB` to `true` only when unset. Hub mode skips the lease reconciler. To run in hub mode without the tag, leave `HUB_CONFIG` unset and use `DEPLOYED_IN_HUB=true go run main.go`.
 
 ## Fleet Engineering Skills
 

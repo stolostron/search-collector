@@ -15,6 +15,8 @@ import (
 
 func init() {
 	klog.Warning("!!! Running in development mode. !!!")
-	os.Setenv("DEPLOYED_IN_HUB", "true")
+	if _, set := os.LookupEnv("DEPLOYED_IN_HUB"); !set {
+		os.Setenv("DEPLOYED_IN_HUB", "true")
+	}
 	os.Setenv("FEATURE_CONFIGURABLE_COLLECTION", "true")
 }
